@@ -18,7 +18,7 @@ protein language models (ESM-2, ProtT5) · feature selection · protein subcellu
 - **E. E. M. Attia**, O. A. S. Ibrahim, A. A. Ali. *Combining Scatter Search with Simulated Annealing for Protein Localization Prediction.*
   Network Modeling Analysis in Health Informatics and Bioinformatics, 15, 106 (2026).
   [Paper](https://link.springer.com/article/10.1007/s13721-026-00770-y)
-- **E. E. M. Attia**, O. A. S. Ibrahim, A. A. Ali. *Using a hybrid metaheuristic model to predict protein localization sites*
+- **E. E. M. Attia**, O. A. S. Ibrahim, A. A. Ali. *Hybrid Metaheuristic Model for Protein Localization Sites Prediction.*
   Scientific Reports (accepted, 2026).
   [Code](https://github.com/cs-EslamEzzat/sa-vns-ecoli) · [Zenodo](https://doi.org/10.5281/zenodo.23741351)
 

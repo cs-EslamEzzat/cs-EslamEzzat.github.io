@@ -1,101 +1,502 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eslam E. M. Attia</title>
-<meta name="description" content="Eslam E. M. Attia, Assistant Lecturer in Computer Science at Minia University. Research in metaheuristic optimization and machine learning for bioinformatics.">
+<meta name="description" content="Eslam E. M. Attia, Assistant Lecturer in Computer Science at Minia University. Metaheuristic optimization and machine learning for protein subcellular localization.">
+<meta property="og:title" content="Eslam E. M. Attia">
+<meta property="og:description" content="Metaheuristic optimization and machine learning for protein subcellular localization.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+</script>
 <style>
-  :root { --ink:#111; --muted:#555; --rule:#ddd; --bg:#fff; }
+  :root {
+    --bg:#0D1520; --bg-2:#111C2B; --ink:#E8ECF2; --muted:#93A1B5; --line:#22324A;
+    --accent:#8FB3FF; --accent-ink:#0D1520;
+    --c-nuc:#7D8CFF; --c-mito:#FF7AB6; --c-mem:#5ED1C4; --c-ext:#F2C14E; --c-idle:#56667D;
+    --sans:"Schibsted Grotesk", system-ui, sans-serif;
+    --serif:"Newsreader", Georgia, serif;
+    --col: 680px;
+  }
+  [data-theme="light"] {
+    --bg:#F3F6FA; --bg-2:#E8EEF5; --ink:#0F1B2B; --muted:#4F5D70; --line:#D3DCE8;
+    --accent:#3552C9; --accent-ink:#FFFFFF;
+    --c-nuc:#4152D9; --c-mito:#D4428C; --c-mem:#1E9C8F; --c-ext:#C08A12; --c-idle:#A9B5C4;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink);
-         font-family: Georgia, "Times New Roman", serif; font-size:17px; line-height:1.6; }
-  main { max-width:760px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:2rem; margin:0 0 4px; font-weight:normal; letter-spacing:.3px; }
-  .role { color:var(--muted); margin:0 0 14px; }
-  .links { margin:0 0 8px; font-size:.95rem; }
-  .links a { margin-right:14px; white-space:nowrap; }
-  a { color:var(--ink); text-decoration:underline; text-underline-offset:2px; }
-  a:hover { color:var(--muted); }
-  h2 { font-size:1.15rem; font-weight:bold; margin:36px 0 10px; padding-bottom:4px;
-       border-bottom:1px solid var(--rule); text-transform:uppercase; letter-spacing:1px; }
-  ul { padding-left:20px; margin:0; }
-  li { margin-bottom:6px; }
-  .pub { margin-bottom:16px; }
-  .pub .t { font-weight:bold; }
-  .pub .m { color:var(--muted); font-size:.95rem; }
-  .row { display:flex; justify-content:space-between; gap:12px; }
-  .row .d { color:var(--muted); white-space:nowrap; font-size:.95rem; }
-  footer { margin-top:48px; color:var(--muted); font-size:.85rem; border-top:1px solid var(--rule); padding-top:10px; }
-  @media (max-width:560px) { .row { flex-direction:column; gap:0; } h1 { font-size:1.6rem; } }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--serif);
+         font-size:19px; line-height:1.65; -webkit-font-smoothing:antialiased;
+         transition: background .4s ease, color .4s ease; }
+  a { color:inherit; text-decoration-color:color-mix(in srgb, var(--accent) 70%, transparent);
+      text-decoration-thickness:1.5px; text-underline-offset:3px; }
+  a:hover { color:var(--accent); }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:3px; }
+
+  /* ---------- top bar ---------- */
+  .bar { position:fixed; inset:0 0 auto 0; z-index:20; display:flex; justify-content:space-between;
+         align-items:center; padding:18px 28px; font-family:var(--sans); font-size:15px;
+         transition: background .3s ease, border-color .3s ease; border-bottom:1px solid transparent; }
+  .bar.scrolled { background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px);
+                  border-bottom-color:var(--line); }
+  .bar .mark { font-weight:600; text-decoration:none; letter-spacing:.2px; opacity:0; transition:opacity .3s; }
+  .bar.scrolled .mark { opacity:1; }
+  .bar nav { display:flex; gap:22px; align-items:center; }
+  .bar nav a { text-decoration:none; color:var(--muted); }
+  .bar nav a:hover, .bar nav a.on { color:var(--ink); }
+  .theme { background:none; border:1px solid var(--line); color:var(--ink); border-radius:999px;
+           width:38px; height:38px; cursor:pointer; display:grid; place-items:center; }
+  .theme svg { width:18px; height:18px; }
+  @media (max-width:860px) { .bar nav a { display:none; } .bar { padding:14px 18px; } }
+
+  /* ---------- hero ---------- */
+  .hero { position:relative; min-height:100vh; min-height:100svh; overflow:hidden; display:flex; align-items:flex-end; }
+  #cell { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .hero-text { position:relative; z-index:2; width:100%; max-width:1180px; margin:0 auto; padding:0 28px 9vh; pointer-events:none; }
+  .hero-text > * { pointer-events:auto; }
+  .hero h1 { font-family:var(--sans); font-weight:700; font-size:clamp(46px, 8.2vw, 112px);
+             line-height:.95; letter-spacing:-.035em; margin:0 0 22px; max-width:9ch; }
+  .hero h1 span { display:block; }
+  .hero .lede { font-size:clamp(20px, 2.2vw, 26px); line-height:1.4; max-width:30ch; margin:0 0 14px; }
+  .hero .role { font-family:var(--sans); color:var(--muted); font-size:16px; margin:0 0 26px; max-width:46ch; }
+  .links { display:flex; flex-wrap:wrap; gap:10px; font-family:var(--sans); font-size:15px; }
+  .links a { text-decoration:none; border:1px solid var(--line); padding:8px 14px; border-radius:999px;
+             background:color-mix(in srgb, var(--bg) 70%, transparent); transition:border-color .2s, color .2s; }
+  .links a:hover { border-color:var(--accent); }
+  .links a.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+  .links a.primary:hover { filter:brightness(1.08); color:var(--accent-ink); }
+  .readout { position:absolute; z-index:2; right:28px; bottom:9vh; font-family:var(--sans); font-size:14px;
+             color:var(--muted); text-align:right; max-width:280px; line-height:1.45;
+             padding:12px 14px; border-radius:10px; background:color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter:blur(4px); }
+  .readout b { color:var(--ink); font-weight:500; font-variant-numeric:tabular-nums; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:flex-end; margin-top:10px; }
+  .legend i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+  .hero::after { content:""; position:absolute; inset:auto 0 0 0; height:42%; z-index:1; pointer-events:none;
+                 background:linear-gradient(to top, var(--bg) 8%, transparent); }
+  @media (max-width:860px) {
+    .hero { display:block; min-height:0; padding-top:64px; }
+    #cell { position:relative; height:46svh; min-height:300px; }
+    .hero::after { display:none; }
+    .hero-text { padding:8px 20px 40px; }
+    .readout { position:relative; right:auto; bottom:auto; text-align:left; margin-top:22px; }
+    .legend { justify-content:flex-start; }
+  }
+  /* load sequence */
+  .reveal { opacity:0; transform:translateY(18px); animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  .d1 { animation-delay:.15s } .d2 { animation-delay:.3s } .d3 { animation-delay:.55s } .d4 { animation-delay:.75s } .d5 { animation-delay:1s }
+  @keyframes rise { to { opacity:1; transform:none; } }
+
+  /* ---------- body layout ---------- */
+  .wrap { max-width:1180px; margin:0 auto; padding:0 28px; display:grid; grid-template-columns:220px minmax(0, var(--col)); gap:72px; }
+  .side { position:sticky; top:96px; align-self:start; font-family:var(--sans); font-size:15px; padding-top:8px; }
+  .side a { display:block; text-decoration:none; color:var(--muted); padding:5px 0 5px 14px; border-left:2px solid var(--line); transition:color .2s, border-color .2s; }
+  .side a:hover { color:var(--ink); }
+  .side a.on { color:var(--ink); border-left-color:var(--accent); }
+  main { padding-bottom:80px; }
+  section { padding:72px 0 8px; scroll-margin-top:70px; }
+  h2 { font-family:var(--sans); font-weight:600; font-size:34px; letter-spacing:-.02em; line-height:1.1; margin:0 0 22px; }
+  h3 { font-family:var(--sans); font-weight:600; font-size:20px; letter-spacing:-.01em; line-height:1.3; margin:0 0 4px; }
+  p { margin:0 0 16px; }
+  .muted { color:var(--muted); }
+  .small { font-family:var(--sans); font-size:15px; }
+  @media (max-width:860px) { .wrap { grid-template-columns:1fr; gap:0; } .side { display:none; } section { padding-top:56px; } body { font-size:18px; } }
+
+  /* research focus */
+  .focus { display:grid; gap:26px; margin-top:28px; }
+  .focus div { padding-left:18px; border-left:3px solid var(--k, var(--accent)); }
+  .focus p { margin:0; }
+
+  /* publications / projects / timeline rows */
+  .rows { list-style:none; margin:0; padding:0; }
+  .rows li { display:grid; grid-template-columns:72px 1fr; gap:18px; padding:20px 0; border-top:1px solid var(--line); }
+  .rows li:last-child { border-bottom:1px solid var(--line); }
+  .rows .y { font-family:var(--sans); color:var(--muted); font-size:15px; font-variant-numeric:tabular-nums; padding-top:3px; }
+  .rows .authors { margin:4px 0 2px; }
+  .rows .venue { font-style:italic; }
+  .acts { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; font-family:var(--sans); font-size:14px; }
+  .acts a { text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:4px 12px; }
+  .acts a:hover { border-color:var(--accent); }
+  .status { font-family:var(--sans); font-size:14px; color:var(--muted); }
+  @media (max-width:560px) { .rows li { grid-template-columns:1fr; gap:4px; } }
+
+  /* teaching chips */
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 22px; padding:0; list-style:none; font-family:var(--sans); font-size:15px; }
+  .chips li { border:1px solid var(--line); border-radius:6px; padding:6px 12px; background:var(--bg-2); }
+
+  /* news */
+  .news { list-style:none; padding:0; margin:0; position:relative; }
+  .news::before { content:""; position:absolute; left:5px; top:8px; bottom:8px; width:1px; background:var(--line); }
+  .news li { position:relative; padding:0 0 22px 30px; }
+  .news li::before { content:""; position:absolute; left:0; top:9px; width:11px; height:11px; border-radius:50%;
+                     background:var(--bg); border:2px solid var(--accent); }
+  .news time { display:block; font-family:var(--sans); font-size:14px; color:var(--muted); }
+
+  /* contact */
+  form { display:grid; gap:14px; margin-top:20px; font-family:var(--sans); }
+  label { font-size:15px; color:var(--muted); display:grid; gap:6px; }
+  input, textarea { font:inherit; font-size:16px; color:var(--ink); background:var(--bg-2); border:1px solid var(--line);
+                    border-radius:8px; padding:12px 14px; width:100%; }
+  input:focus, textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+  textarea { min-height:140px; resize:vertical; }
+  .send { justify-self:start; font:inherit; font-weight:600; font-size:16px; cursor:pointer; border:0; border-radius:999px;
+          padding:12px 22px; background:var(--accent); color:var(--accent-ink); }
+  .send:hover { filter:brightness(1.08); }
+  .hp { position:absolute; left:-9999px; }
+
+  footer { border-top:1px solid var(--line); margin-top:56px; padding:22px 0 40px; font-family:var(--sans); font-size:14px; color:var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto; }
+    .reveal { animation:none; opacity:1; transform:none; }
+  }
 </style>
 </head>
 <body>
-<main>
 
-<h1>Eslam E. M. Attia</h1>
-<p class="role">Assistant Lecturer, Department of Computer Science, Faculty of Science, Minia University, Egypt</p>
-<p class="links">
-  <a href="mailto:eslam.ezzat@mu.edu.eg">eslam.ezzat@mu.edu.eg</a>
-  <a href="mailto:ezzateslam131@gmail.com">ezzateslam131@gmail.com</a>
-  <a href="https://scholar.google.com/citations?user=RsoahLMAAAAJ">Google Scholar</a>
-  <a href="https://github.com/cs-EslamEzzat">GitHub</a>
-  <a href="https://orcid.org/0009-0002-4288-3369">ORCID</a>
-  <a href="https://www.researchgate.net/profile/Eslam-Attia-4">ResearchGate</a>
-  <a href="https://www.linkedin.com/in/cs-eslamezzat/">LinkedIn</a>
-  <a href="cv.pdf">CV (PDF)</a>
-</p>
+<header class="bar" id="bar">
+  <a class="mark" href="#top">Eslam Attia</a>
+  <nav aria-label="Sections">
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#projects">Code</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#news">News</a>
+    <a href="#contact">Contact</a>
+    <button class="theme" id="theme" aria-label="Switch between dark and light mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </nav>
+</header>
 
-<h2>About</h2>
-<p>I am an Assistant Lecturer in Computer Science at Minia University, Egypt. My research combines metaheuristic
-optimization and machine learning to solve problems in bioinformatics. I design hybrid search methods for
-protein subcellular localization, and I currently study how to make embeddings from protein language models
-accurate, compact and trustworthy through multi-objective optimization.</p>
-
-<h2>Research Interests</h2>
-<ul>
-  <li>Metaheuristic and multi-objective optimization</li>
-  <li>Machine learning for bioinformatics</li>
-  <li>Protein language models (ESM-2, ProtT5) and feature selection</li>
-  <li>Protein subcellular localization prediction</li>
-</ul>
-
-<h2>Education</h2>
-<div class="row"><div><b>M.Sc. in Computer Science</b>, Minia University</div><div class="d">Oct 2023 – Jul 2026</div></div>
-<p style="margin:0 0 10px;color:var(--muted)">Bioinformatics and AI: predicting protein localization sites.</p>
-<div class="row"><div><b>B.Sc. in Computer Science</b>, Minia University</div><div class="d">Oct 2018 – Jul 2022</div></div>
-<p style="margin:0;color:var(--muted)">Grade: Excellent. Ranked 1st of 35 in the department.</p>
-
-<h2>Publications</h2>
-<div class="pub">
-  <div class="t">Combining Scatter Search with Simulated Annealing for Protein Localization Prediction</div>
-  <div><b>Eslam E. M. Attia</b>, Osman Ali Sadek Ibrahim, Abdelmgeid A. Ali</div>
-  <div class="m"><i>Network Modeling Analysis in Health Informatics and Bioinformatics</i>, 15, 106 (2026) ·
-    <a href="https://link.springer.com/article/10.1007/s13721-026-00770-y">Paper</a></div>
-</div>
-<div class="pub">
-  <div class="t">Hybrid Metaheuristic Model for Protein Localization Sites Prediction</div>
-  <div><b>Eslam E. M. Attia</b>, Osman Ali Sadek Ibrahim, Abdelmgeid A. Ali</div>
-  <div class="m"><i>Scientific Reports</i> (accepted, 2026) ·
-    <a href="https://github.com/cs-EslamEzzat/sa-vns-ecoli">Code</a> ·
-    <a href="https://doi.org/10.5281/zenodo.23741351">Zenodo</a></div>
+<div class="hero" id="top">
+  <canvas id="cell" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <h1 class="reveal d1"><span>Eslam</span><span>Attia</span></h1>
+    <p class="lede reveal d2">I build search algorithms that predict where a protein works inside the cell.</p>
+    <p class="role reveal d3">Assistant Lecturer in Computer Science, Faculty of Science, Minia University, Egypt</p>
+    <div class="links reveal d4">
+      <a class="primary" href="cv.pdf">Download CV</a>
+      <a href="https://scholar.google.com/citations?user=RsoahLMAAAAJ">Google Scholar</a>
+      <a href="https://github.com/cs-EslamEzzat">GitHub</a>
+      <a href="https://orcid.org/0009-0002-4288-3369">ORCID</a>
+      <a href="https://www.researchgate.net/profile/Eslam-Attia-4">ResearchGate</a>
+      <a href="https://www.linkedin.com/in/cs-eslamezzat/">LinkedIn</a>
+    </div>
+    <div class="readout reveal d5" aria-live="off">
+      Simulated annealing is sorting 640 proteins into their compartments. Temperature <b id="temp">1.00</b>.
+      <span id="hint">Move your cursor over the cell to reheat it.</span>
+      <div class="legend">
+        <span><i style="background:var(--c-nuc)"></i>Nucleus</span>
+        <span><i style="background:var(--c-mito)"></i>Mitochondrion</span>
+        <span><i style="background:var(--c-mem)"></i>Membrane</span>
+        <span><i style="background:var(--c-ext)"></i>Extracellular</span>
+      </div>
+    </div>
+  </div>
 </div>
 
-<h2>Experience</h2>
-<div class="row"><div><b>Assistant Lecturer</b>, Minia University</div><div class="d">Jun 2026 – Present</div></div>
-<div class="row"><div><b>Teaching Assistant</b>, Minia University</div><div class="d">Jun 2024 – Jun 2026</div></div>
-<p style="margin:4px 0 0;color:var(--muted)">Taught Artificial Intelligence, Genetic Algorithms, Algorithms, Data Structures, Databases,
-Software Engineering and programming courses. Mentored 200+ students.</p>
+<div class="wrap">
+  <aside class="side" aria-label="On this page">
+    <a href="#about">About</a>
+    <a href="#research">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#projects">Code and data</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#background">Background</a>
+    <a href="#news">News</a>
+    <a href="#contact">Contact</a>
+  </aside>
 
-<h2>Service</h2>
-<ul>
-  <li>Reviewer, <i>Neural Computing and Applications</i> (Springer), 2025 – Present</li>
-  <li>Reviewer, <i>Network Modeling Analysis in Health Informatics and Bioinformatics</i> (Springer), 2026 – Present</li>
-  <li>Reviewer, <i>JoVE</i>, 2026 – Present</li>
-  <li>Head of Training, ICPC Community, Minia National University, 2024 – Present</li>
-</ul>
+  <main>
+    <section id="about">
+      <h2>About</h2>
+      <p>I am an Assistant Lecturer in the Department of Computer Science at Minia University, Egypt. My work sits between
+      optimization and biology: I design metaheuristics, such as scatter search, simulated annealing and variable neighborhood
+      search, and use them to predict the subcellular location of proteins.</p>
+      <p>Lately I study protein language models. Their embeddings are powerful but large and hard to interpret, so I use
+      multi-objective search to find small subsets of dimensions that keep most of the predictive power.</p>
+    </section>
 
-<footer>Last updated December 2026</footer>
-</main>
+    <section id="research">
+      <h2>Research</h2>
+      <p>A protein only does its job in the right place. Predicting that place from sequence is a large, noisy search problem,
+      which is exactly what metaheuristics are good at.</p>
+      <div class="focus">
+        <div style="--k:var(--c-nuc)">
+          <h3>Hybrid metaheuristics for localization</h3>
+          <p class="muted">Combining global and local search to select features and tune classifiers for protein localization benchmarks.</p>
+        </div>
+        <div style="--k:var(--c-mito)">
+          <h3>Compact protein language model embeddings</h3>
+          <p class="muted">Multi-objective optimization over ESM-2 and ProtT5 embeddings that trades accuracy against the number of dimensions used.</p>
+        </div>
+        <div style="--k:var(--c-mem)">
+          <h3>Trustworthy predictions</h3>
+          <p class="muted">Making predictions easier to verify, with interpretable feature subsets and reproducible, open code.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+      <ul class="rows">
+        <li>
+          <span class="y">2026</span>
+          <div>
+            <h3>Combining Scatter Search with Simulated Annealing for Protein Localization Prediction</h3>
+            <p class="authors"><b>Eslam E. M. Attia</b>, Osman Ali Sadek Ibrahim, Abdelmgeid A. Ali</p>
+            <p class="venue muted">Network Modeling Analysis in Health Informatics and Bioinformatics, 15, 106</p>
+            <div class="acts"><a href="https://link.springer.com/article/10.1007/s13721-026-00770-y">Read the paper</a></div>
+          </div>
+        </li>
+        <li>
+          <span class="y">2026</span>
+          <div>
+            <h3>Hybrid Metaheuristic Model for Protein Localization Sites Prediction</h3>
+            <p class="authors"><b>Eslam E. M. Attia</b>, Osman Ali Sadek Ibrahim, Abdelmgeid A. Ali</p>
+            <p class="venue muted">Scientific Reports <span class="status">(accepted)</span></p>
+            <div class="acts">
+              <a href="https://github.com/cs-EslamEzzat/sa-vns-ecoli">Code on GitHub</a>
+              <a href="https://doi.org/10.5281/zenodo.23741351">Archive on Zenodo</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Code and data</h2>
+      <p>Every result I publish comes with code that reproduces it.</p>
+      <ul class="rows">
+        <li>
+          <span class="y">2026</span>
+          <div>
+            <h3>sa-vns-ecoli</h3>
+            <p class="muted">Hybrid simulated annealing and variable neighborhood search for E. coli protein localization, with the experiments from the Scientific Reports paper.</p>
+            <div class="acts">
+              <a href="https://github.com/cs-EslamEzzat/sa-vns-ecoli">GitHub</a>
+              <a href="https://doi.org/10.5281/zenodo.23741351">Zenodo</a>
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="y">2026</span>
+          <div>
+            <h3>plm-embedding-compression</h3>
+            <p class="muted">How much compression can protein language model embeddings tolerate? Code and results for a scatter search and simulated annealing study.</p>
+            <div class="acts"><a href="https://doi.org/10.5281/zenodo.24484917">Zenodo</a></div>
+          </div>
+        </li>
+        <li>
+          <span class="y">All</span>
+          <div>
+            <h3>Everything else</h3>
+            <p class="muted">Teaching material, course projects and smaller tools.</p>
+            <div class="acts"><a href="https://github.com/cs-EslamEzzat">GitHub profile</a></div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="teaching">
+      <h2>Teaching</h2>
+      <p>At Minia University I prepare and deliver lectures and lab sessions, and I mentor students through assignments and projects.
+      More than 200 students have taken my sessions.</p>
+      <ul class="chips">
+        <li>Artificial Intelligence</li><li>Genetic Algorithms</li><li>Algorithms</li><li>Data Structures</li>
+        <li>Databases</li><li>Software Engineering</li><li>Object-Oriented Programming</li>
+        <li>C++</li><li>C#</li><li>Java</li><li>Python</li>
+      </ul>
+      <p>I also lead training for the ICPC community at Minia National University, where I write and review contest problems
+      and coach students in algorithms and data structures.</p>
+    </section>
+
+    <section id="background">
+      <h2>Background</h2>
+      <ul class="rows">
+        <li><span class="y">2026</span><div><h3>Assistant Lecturer</h3><p class="muted">Department of Computer Science, Minia University</p></div></li>
+        <li><span class="y">2026</span><div><h3>M.Sc. in Computer Science</h3><p class="muted">Minia University. Bioinformatics and AI, focused on predicting protein localization sites.</p></div></li>
+        <li><span class="y">2024</span><div><h3>Teaching Assistant</h3><p class="muted">Department of Computer Science, Minia University</p></div></li>
+        <li><span class="y">2022</span><div><h3>B.Sc. in Computer Science</h3><p class="muted">Minia University. Graduated with an Excellent grade, ranked first of 35 in the department.</p></div></li>
+      </ul>
+      <h3 style="margin-top:32px">Reviewing</h3>
+      <p class="muted">Neural Computing and Applications (Springer), Network Modeling Analysis in Health Informatics and Bioinformatics (Springer), and JoVE.</p>
+    </section>
+
+    <section id="news">
+      <h2>News</h2>
+      <ul class="news">
+        <li><time datetime="2026-11-23">November 2026</time>Released the code and results of the protein language model compression study on Zenodo.</li>
+        <li><time datetime="2026-07-26">July 2026</time>Received my M.Sc. in Computer Science from Minia University.</li>
+        <li><time datetime="2026-06">June 2026</time>Promoted to Assistant Lecturer at Minia University.</li>
+        <li><time datetime="2026">2026</time>Hybrid metaheuristic paper accepted in Scientific Reports.</li>
+        <li><time datetime="2026">2026</time>Scatter search and simulated annealing paper published in Network Modeling Analysis in Health Informatics and Bioinformatics.</li>
+        <li><time datetime="2025">2025</time>Started reviewing for Neural Computing and Applications.</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>For research collaboration, questions about my papers or code, or teaching, send a message below or email
+      <a href="mailto:eslam.ezzat@mu.edu.eg">eslam.ezzat@mu.edu.eg</a> or <a href="mailto:ezzateslam131@gmail.com">ezzateslam131@gmail.com</a>.</p>
+      <form action="https://formsubmit.co/ezzateslam131@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New message from your research website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://cs-eslamezzat.github.io/#sent">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Your name<input type="text" name="name" required autocomplete="name"></label>
+        <label>Your email<input type="email" name="email" required autocomplete="email"></label>
+        <label>Message<textarea name="message" required></textarea></label>
+        <button class="send" type="submit">Send message</button>
+        <p class="small muted" id="sent-note" hidden>Message sent. I will reply by email.</p>
+      </form>
+    </section>
+
+    <footer>Eslam E. M. Attia, Minia University. Last updated December 2026.</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  /* ---------- theme ---------- */
+  var root = document.documentElement;
+  document.getElementById('theme').addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    readColors();
+  });
+
+  /* ---------- bar + scroll spy ---------- */
+  var bar = document.getElementById('bar');
+  window.addEventListener('scroll', function () { bar.classList.toggle('scrolled', window.scrollY > 40); }, { passive:true });
+  var links = document.querySelectorAll('.side a, .bar nav a[href^="#"]');
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+    });
+  }, { rootMargin:'-45% 0px -50% 0px' });
+  document.querySelectorAll('main section').forEach(function (s) { spy.observe(s); });
+  if (location.hash === '#sent') { var n = document.getElementById('sent-note'); n.hidden = false; }
+
+  /* ---------- annealing cell ---------- */
+  var cv = document.getElementById('cell'), ctx = cv.getContext('2d');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var tempEl = document.getElementById('temp');
+  var W, H, dpr, geo, P = [], N = 640, T = 1, mouse = { x:-1e4, y:-1e4 }, start = performance.now();
+  var col = {};
+  function readColors() {
+    var s = getComputedStyle(root);
+    ['nuc','mito','mem','ext','idle','line','ink','bg'].forEach(function (k) {
+      col[k] = s.getPropertyValue(k === 'line' || k === 'ink' || k === 'bg' ? '--' + k : '--c-' + k).trim();
+    });
+  }
+  function hexToRgb(h) { h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; }
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function layout() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var mobile = W < 860;
+    var cx = mobile ? W * 0.5 : W * 0.66, cy = mobile ? H * 0.5 : H * 0.44;
+    var rx = mobile ? W * 0.36 : Math.min(W * 0.27, 420), ry = mobile ? H * 0.34 : Math.min(H * 0.33, 300);
+    geo = { mobile:mobile, cx:cx, cy:cy, rx:rx, ry:ry,
+            nx:cx - rx * 0.28, ny:cy - ry * 0.08, nr:Math.min(rx, ry) * 0.34,
+            mx:cx + rx * 0.42, my:cy + ry * 0.30, mrx:rx * 0.20, mry:ry * 0.12, mrot:-0.5 };
+    P.forEach(assignTarget);
+  }
+  function inEllipse(x, y, cx, cy, a, b, rot) {
+    var c = Math.cos(-rot), s = Math.sin(-rot), dx = x - cx, dy = y - cy;
+    var u = dx * c - dy * s, v = dx * s + dy * c; return (u * u) / (a * a) + (v * v) / (b * b) <= 1;
+  }
+  function assignTarget(p) {
+    var g = geo, t, r, x, y, tries = 0;
+    if (p.k === 0) { t = rand(0, 6.283); r = g.nr * Math.sqrt(Math.random()) * 0.92; x = g.nx + r * Math.cos(t); y = g.ny + r * Math.sin(t); }
+    else if (p.k === 1) {
+      do { x = rand(g.mx - g.mrx, g.mx + g.mrx); y = rand(g.my - g.mrx, g.my + g.mrx); tries++; }
+      while (!inEllipse(x, y, g.mx, g.my, g.mrx * .9, g.mry * .8, g.mrot) && tries < 50);
+    }
+    else if (p.k === 2) { t = rand(0, 6.283); var j = rand(-4, 4); x = g.cx + (g.rx + j) * Math.cos(t); y = g.cy + (g.ry + j) * Math.sin(t); }
+    else {
+      do { t = rand(0, 6.283); r = rand(1.12, 1.55); x = g.cx + g.rx * r * Math.cos(t); y = g.cy + g.ry * r * Math.sin(t); tries++; }
+      while ((x < 8 || x > W - 8 || y < (g.mobile ? 8 : 70) || y > H - 8 || (!g.mobile && x < W * 0.4 && y > H * 0.3)) && tries < 80);
+    }
+    p.tx = x; p.ty = y;
+  }
+  function init() {
+    readColors(); layout();
+    P = [];
+    var mix = [0.30, 0.16, 0.30, 0.24];
+    for (var i = 0; i < N; i++) {
+      var u = Math.random(), k = u < mix[0] ? 0 : u < mix[0] + mix[1] ? 1 : u < mix[0] + mix[1] + mix[2] ? 2 : 3;
+      var p = { k:k, x:rand(0, W), y:rand(0, H), vx:0, vy:0, r:rand(1.3, 2.6), heat:0 };
+      assignTarget(p); P.push(p);
+    }
+    if (reduce) { T = 0; P.forEach(function (p) { p.x = p.tx; p.y = p.ty; }); }
+  }
+  function draw(now) {
+    var g = geo, tSec = (now - start) / 1000;
+    if (!reduce) T = Math.max(0.02, Math.exp(-tSec / 3.2));
+    tempEl.textContent = T.toFixed(2);
+    ctx.clearRect(0, 0, W, H);
+
+    /* compartment outlines fade in as the system cools */
+    var a = Math.min(1, (1 - T) * 1.4);
+    ctx.lineWidth = 1.2;
+    ctx.globalAlpha = 0.55 * a; ctx.strokeStyle = col.mem;
+    ctx.beginPath(); ctx.ellipse(g.cx, g.cy, g.rx, g.ry, 0, 0, 6.283); ctx.stroke();
+    ctx.globalAlpha = 0.45 * a; ctx.strokeStyle = col.nuc;
+    ctx.beginPath(); ctx.arc(g.nx, g.ny, g.nr, 0, 6.283); ctx.stroke();
+    ctx.strokeStyle = col.mito;
+    ctx.beginPath(); ctx.ellipse(g.mx, g.my, g.mrx, g.mry, g.mrot, 0, 6.283); ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    var cols = [col.nuc, col.mito, col.mem, col.ext].map(hexToRgb), idle = hexToRgb(col.idle);
+    for (var i = 0; i < P.length; i++) {
+      var p = P[i];
+      var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < 110 * 110) p.heat = Math.min(1, p.heat + 0.12);
+      p.heat *= 0.965;
+      var temp = Math.max(T, p.heat);
+      if (!reduce) {
+        var cool = 1 - temp, pull = 0.002 + cool * cool * 0.06;
+        p.vx = p.vx * 0.88 + (p.tx - p.x) * pull + rand(-1, 1) * temp * 3.2;
+        p.vy = p.vy * 0.88 + (p.ty - p.y) * pull + rand(-1, 1) * temp * 3.2;
+        if (d2 < 110 * 110 && d2 > 1) { var f = 0.9 * (1 - Math.sqrt(d2) / 110); p.vx += dx / Math.sqrt(d2) * f; p.vy += dy / Math.sqrt(d2) * f; }
+        p.x += p.vx; p.y += p.vy;
+      }
+      var m = Math.min(1, (1 - temp) * 1.25), c = cols[p.k];
+      var rr = Math.round(idle[0] + (c[0] - idle[0]) * m), gg = Math.round(idle[1] + (c[1] - idle[1]) * m), bb = Math.round(idle[2] + (c[2] - idle[2]) * m);
+      ctx.fillStyle = 'rgb(' + rr + ',' + gg + ',' + bb + ')';
+      ctx.globalAlpha = 0.55 + 0.45 * m;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (!reduce) raf = requestAnimationFrame(draw);
+  }
+  var raf;
+  cv.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  cv.addEventListener('pointerleave', function () { mouse.x = mouse.y = -1e4; });
+  document.querySelector('.hero').addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { layout(); if (reduce) { P.forEach(function (p) { p.x = p.tx; p.y = p.ty; }); draw(performance.now()); } }, 150); });
+  /* pause when the hero is off screen */
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (reduce) return;
+      if (e.isIntersecting && !raf) raf = requestAnimationFrame(draw);
+      if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = null; }
+    });
+  }).observe(cv);
+  if (reduce) document.getElementById('hint').textContent = '';
+  else if (window.matchMedia('(hover: none)').matches) document.getElementById('hint').textContent = 'Touch the cell to reheat it.';
+  init(); raf = requestAnimationFrame(draw);
+})();
+</script>
 </body>
 </html>
