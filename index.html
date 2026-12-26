@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eslam E. M. Attia</title>
-<meta name="description" content="Eslam E. M. Attia, Assistant Lecturer in Computer Science at Minia University. Metaheuristic optimization and machine learning for protein subcellular localization.">
-<meta property="og:title" content="Eslam E. M. Attia">
-<meta property="og:description" content="Metaheuristic optimization and machine learning for protein subcellular localization.">
+<title>Eslam E. M. Attia — AI Researcher &amp; Software Engineer</title>
+<meta name="description" content="Eslam E. M. Attia — AI researcher, software engineer and Assistant Lecturer at Minia University. Metaheuristic optimization, machine learning, bioinformatics, software development and teaching.">
+<meta property="og:title" content="Eslam E. M. Attia — AI Researcher &amp; Software Engineer">
+<meta property="og:description" content="I research intelligent algorithms and build software that solves real-world problems.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cs-eslamezzat.github.io/">
+<link rel="canonical" href="https://cs-eslamezzat.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
-  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  try { var t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
 <style>
   :root {
@@ -20,7 +23,7 @@
     --c-nuc:#7D8CFF; --c-mito:#FF7AB6; --c-mem:#5ED1C4; --c-ext:#F2C14E; --c-idle:#56667D;
     --sans:"Schibsted Grotesk", system-ui, sans-serif;
     --serif:"Newsreader", Georgia, serif;
-    --col: 680px;
+    --col: 820px;
   }
   [data-theme="light"] {
     --bg:#F3F6FA; --bg-2:#E8EEF5; --ink:#0F1B2B; --muted:#4F5D70; --line:#D3DCE8;
@@ -35,6 +38,7 @@
   a { color:inherit; text-decoration-color:color-mix(in srgb, var(--accent) 70%, transparent);
       text-decoration-thickness:1.5px; text-underline-offset:3px; }
   a:hover { color:var(--accent); }
+  main a { overflow-wrap:anywhere; }
   :focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:3px; }
 
   /* ---------- top bar ---------- */
@@ -51,25 +55,43 @@
   .theme { background:none; border:1px solid var(--line); color:var(--ink); border-radius:999px;
            width:38px; height:38px; cursor:pointer; display:grid; place-items:center; }
   .theme svg { width:18px; height:18px; }
-  @media (max-width:860px) { .bar nav a { display:none; } .bar { padding:14px 18px; } }
+  .skip { position:fixed; top:12px; left:12px; z-index:30; transform:translateY(-160%); background:var(--bg-2); padding:8px 14px; border-radius:8px; font:15px var(--sans); }
+  .skip:focus { transform:none; }
+  .bar .mark { opacity:1; white-space:nowrap; }
+  .bar { gap:16px; background:color-mix(in srgb, var(--bg) 84%, transparent); }
+  .bar nav { gap:18px; }
+  .nav-toggle { display:none; }
+  .bar-actions { display:flex; gap:8px; align-items:center; }
+  .nav-toggle, .sim-controls button { font:inherit; border:1px solid var(--line); background:var(--bg-2); color:var(--ink); border-radius:999px; padding:8px 14px; cursor:pointer; }
+  .nav-toggle:hover, .sim-controls button:hover { border-color:var(--accent); }
+  @media (max-width:1100px) {
+    .bar { padding:12px 18px; flex-wrap:wrap; }
+    .nav-toggle { display:inline-block; }
+    .bar nav { display:none; order:3; width:100%; flex-direction:column; align-items:stretch; gap:0; padding:8px 0; max-height:75vh; overflow:auto; }
+    .bar nav.open { display:flex; }
+    .bar nav a { padding:10px 8px; border-top:1px solid var(--line); }
+    .bar:has(nav.open) { background:var(--bg); }
+  }
 
   /* ---------- hero ---------- */
-  .hero { position:relative; min-height:100vh; min-height:100svh; overflow:hidden; display:flex; align-items:flex-end; }
+  .hero { position:relative; min-height:max(740px, 100vh); min-height:max(740px, 100svh); overflow:hidden; display:flex; align-items:flex-end; }
   #cell { position:absolute; inset:0; width:100%; height:100%; display:block; }
-  .hero-text { position:relative; z-index:2; width:100%; max-width:1180px; margin:0 auto; padding:0 28px 9vh; pointer-events:none; }
+  .hero-text { position:relative; z-index:2; width:100%; max-width:1180px; margin:0 auto; padding:100px 28px 8vh; pointer-events:none; }
   .hero-text > * { pointer-events:auto; }
-  .hero h1 { font-family:var(--sans); font-weight:700; font-size:clamp(46px, 8.2vw, 112px);
-             line-height:.95; letter-spacing:-.035em; margin:0 0 22px; max-width:9ch; }
+  .hero h1 { font-family:var(--sans); font-weight:700; font-size:clamp(50px, 7.4vw, 104px);
+             line-height:.95; letter-spacing:-.035em; margin:0 0 18px; max-width:9ch; }
   .hero h1 span { display:block; }
-  .hero .lede { font-size:clamp(20px, 2.2vw, 26px); line-height:1.4; max-width:30ch; margin:0 0 14px; }
+  .hero .hero-title { font-family:var(--sans); font-size:clamp(22px, 2.4vw, 33px); font-weight:600; line-height:1.18; letter-spacing:-.02em; color:var(--accent); margin:0 0 12px; max-width:24ch; }
+  .hero .lede { font-size:clamp(20px, 2.2vw, 26px); line-height:1.4; max-width:37ch; margin:0 0 14px; }
   .hero .role { font-family:var(--sans); color:var(--muted); font-size:16px; margin:0 0 26px; max-width:46ch; }
+  .hero .links { max-width:560px; }
   .links { display:flex; flex-wrap:wrap; gap:10px; font-family:var(--sans); font-size:15px; }
   .links a { text-decoration:none; border:1px solid var(--line); padding:8px 14px; border-radius:999px;
              background:color-mix(in srgb, var(--bg) 70%, transparent); transition:border-color .2s, color .2s; }
   .links a:hover { border-color:var(--accent); }
   .links a.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
   .links a.primary:hover { filter:brightness(1.08); color:var(--accent-ink); }
-  .readout { position:absolute; z-index:2; right:28px; bottom:9vh; font-family:var(--sans); font-size:14px;
+  .readout { position:absolute; z-index:2; right:max(28px, calc((100vw - 1180px) / 2 + 28px)); bottom:8vh; font-family:var(--sans); font-size:14px;
              color:var(--muted); text-align:right; max-width:280px; line-height:1.45;
              padding:12px 14px; border-radius:10px; background:color-mix(in srgb, var(--bg) 72%, transparent); backdrop-filter:blur(4px); }
   .readout b { color:var(--ink); font-weight:500; font-variant-numeric:tabular-nums; }
@@ -77,21 +99,32 @@
   .legend i { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; vertical-align:middle; }
   .hero::after { content:""; position:absolute; inset:auto 0 0 0; height:42%; z-index:1; pointer-events:none;
                  background:linear-gradient(to top, var(--bg) 8%, transparent); }
-  @media (max-width:860px) {
-    .hero { display:block; min-height:0; padding-top:64px; }
-    #cell { position:relative; height:46svh; min-height:300px; }
+  .sim-controls { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .sim-controls button { font-size:12px; padding:5px 10px; }
+  .sim-controls button:disabled { opacity:.6; cursor:default; }
+  @media (max-width:1100px) {
+    .hero { display:grid; min-height:0; padding-top:76px; grid-template-columns:1fr; }
+    #cell { position:relative; order:2; height:43svh; min-height:280px; }
     .hero::after { display:none; }
-    .hero-text { padding:8px 20px 40px; }
-    .readout { position:relative; right:auto; bottom:auto; text-align:left; margin-top:22px; }
-    .legend { justify-content:flex-start; }
+    .hero-text { order:1; padding:20px 22px 0; }
+    .hero h1 { font-size:clamp(45px, 10vw, 86px); }
+    .hero h1 span { display:inline; }
+    .hero h1 span + span::before { content:" "; }
+    .readout { order:3; position:relative; right:auto; bottom:auto; text-align:left; margin:0 22px 22px; max-width:560px; background:var(--bg-2); border:1px solid var(--line); }
+    .legend, .sim-controls { justify-content:flex-start; }
+  }
+  @media (max-width:420px) {
+    .hero h1 { max-width:none; }
+    .hero .links { gap:7px; font-size:13px; }
+    .hero .links a { padding:7px 11px; }
   }
   /* load sequence */
-  .reveal { opacity:0; transform:translateY(18px); animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  .reveal { animation:rise .9s cubic-bezier(.2,.7,.2,1) both; }
   .d1 { animation-delay:.15s } .d2 { animation-delay:.3s } .d3 { animation-delay:.55s } .d4 { animation-delay:.75s } .d5 { animation-delay:1s }
-  @keyframes rise { to { opacity:1; transform:none; } }
+  @keyframes rise { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
 
   /* ---------- body layout ---------- */
-  .wrap { max-width:1180px; margin:0 auto; padding:0 28px; display:grid; grid-template-columns:220px minmax(0, var(--col)); gap:72px; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 28px; display:grid; grid-template-columns:200px minmax(0, var(--col)); gap:56px; }
   .side { position:sticky; top:96px; align-self:start; font-family:var(--sans); font-size:15px; padding-top:8px; }
   .side a { display:block; text-decoration:none; color:var(--muted); padding:5px 0 5px 14px; border-left:2px solid var(--line); transition:color .2s, border-color .2s; }
   .side a:hover { color:var(--ink); }
@@ -123,6 +156,20 @@
   .status { font-family:var(--sans); font-size:14px; color:var(--muted); }
   @media (max-width:560px) { .rows li { grid-template-columns:1fr; gap:4px; } }
 
+  /* selected software and skills */
+  .section-intro { margin-bottom:24px; }
+  .subhead { margin:32px 0 14px; }
+  .project-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:18px 0 24px; }
+  .project-card { display:flex; flex-direction:column; gap:8px; border:1px solid var(--line); background:var(--bg-2); border-radius:12px; padding:18px; }
+  .project-card h3, .project-card p { margin:0; }
+  .project-card .stack-label { color:var(--accent); font-family:var(--sans); font-size:13px; font-weight:500; line-height:1.5; }
+  .project-card .acts { margin-top:auto; padding-top:6px; }
+  .skill-list { display:grid; gap:10px; }
+  .skill-list div { display:grid; grid-template-columns:140px 1fr; gap:14px; padding:8px 0; border-top:1px solid var(--line); }
+  .skill-list dt, .skill-list dd { margin:0; }
+  .skill-list dt { font:600 15px/1.6 var(--sans); }
+  .skill-list dd { color:var(--muted); font-size:17px; }
+  @media (max-width:600px) { .project-grid { grid-template-columns:1fr; } .skill-list div { grid-template-columns:1fr; gap:4px; } }
   /* teaching chips */
   .chips { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 22px; padding:0; list-style:none; font-family:var(--sans); font-size:15px; }
   .chips li { border:1px solid var(--line); border-radius:6px; padding:6px 12px; background:var(--bg-2); }
@@ -152,42 +199,50 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior:auto; }
     .reveal { animation:none; opacity:1; transform:none; }
+    *, *::before, *::after { transition:none !important; }
   }
 </style>
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar" id="bar">
   <a class="mark" href="#top">Eslam Ezzat</a>
-  <nav aria-label="Sections">
+  <nav id="site-nav" aria-label="Sections">
+    <a href="#about">About</a>
     <a href="#research">Research</a>
     <a href="#publications">Publications</a>
-    <a href="#projects">Code</a>
+    <a href="#projects">Research code</a>
+    <a href="#engineering">Engineering</a>
     <a href="#teaching">Teaching</a>
+    <a href="#background">Background</a>
     <a href="#news">News</a>
     <a href="#contact">Contact</a>
-    <button class="theme" id="theme" aria-label="Switch between dark and light mode">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    </button>
   </nav>
+  <div class="bar-actions">
+    <button class="nav-toggle" id="nav-toggle" aria-controls="site-nav" aria-expanded="false">Menu</button>
+    <button class="theme" id="theme" aria-label="Switch to light mode">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
 </header>
 
 <div class="hero" id="top">
   <canvas id="cell" aria-hidden="true"></canvas>
   <div class="hero-text">
     <h1 class="reveal d1"><span>Eslam</span><span>Ezzat</span></h1>
-    <p class="lede reveal d2">I build search algorithms that predict where a protein works inside the cell.</p>
-    <p class="role reveal d3">Assistant Lecturer in Computer Science, Faculty of Science, Minia University, Egypt</p>
+    <p class="hero-title reveal d2">AI Researcher &amp; Software Engineer</p>
+    <p class="lede reveal d2">I research intelligent algorithms and build software that solves real-world problems.</p>
+    <p class="role reveal d3">Assistant Lecturer in Computer Science · Minia University, Egypt</p>
     <div class="links reveal d4">
       <a class="primary" href="cv.pdf">Download CV</a>
       <a href="https://scholar.google.com/citations?user=RsoahLMAAAAJ">Google Scholar</a>
       <a href="https://github.com/cs-EslamEzzat">GitHub</a>
-      <a href="https://orcid.org/0009-0002-4288-3369">ORCID</a>
-      <a href="https://www.researchgate.net/profile/Eslam-Attia-4">ResearchGate</a>
       <a href="https://www.linkedin.com/in/cs-eslamezzat/">LinkedIn</a>
     </div>
-    <div class="readout reveal d5" aria-live="off">
-      Simulated annealing is sorting 640 proteins into their compartments. Temperature <b id="temp">1.00</b>.
+  </div>
+  <div class="readout reveal d5">
+      <strong>Simulated annealing, visualized</strong><br>
+      An illustrative animation of 640 proteins settling into their compartments. Temperature <b id="temp">1.00</b>.
       <span id="hint">Move your cursor over the cell to reheat it.</span>
       <div class="legend">
         <span><i style="background:var(--c-nuc)"></i>Nucleus</span>
@@ -195,7 +250,10 @@
         <span><i style="background:var(--c-mem)"></i>Membrane</span>
         <span><i style="background:var(--c-ext)"></i>Extracellular</span>
       </div>
-    </div>
+      <div class="sim-controls">
+        <button type="button" id="sim-pause">Pause</button>
+        <button type="button" id="sim-restart">Restart</button>
+      </div>
   </div>
 </div>
 
@@ -204,21 +262,20 @@
     <a href="#about">About</a>
     <a href="#research">Research</a>
     <a href="#publications">Publications</a>
-    <a href="#projects">Code and data</a>
+    <a href="#projects">Research Code &amp; Data</a>
+    <a href="#engineering">Software Engineering</a>
     <a href="#teaching">Teaching</a>
     <a href="#background">Background</a>
     <a href="#news">News</a>
     <a href="#contact">Contact</a>
   </aside>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section id="about">
       <h2>About</h2>
-      <p>I am an Assistant Lecturer in the Department of Computer Science at Minia University, Egypt. My work sits between
-      optimization and biology: I design metaheuristics, such as scatter search, simulated annealing and variable neighborhood
-      search, and use them to predict the subcellular location of proteins.</p>
-      <p>Lately I study protein language models. Their embeddings are powerful but large and hard to interpret, so I use
-      multi-objective search to find small subsets of dimensions that keep most of the predictive power.</p>
+      <p>I am an AI researcher, software engineer and Assistant Lecturer in the Department of Computer Science at Minia University, Egypt. My work connects intelligent algorithms, practical software development and computer science education.</p>
+      <p>My research focuses on metaheuristic optimization and machine learning for bioinformatics, especially protein subcellular localization and compact, interpretable representations of protein language models. I design and evaluate search algorithms and share reproducible research code and data.</p>
+      <p>Beyond research, I have experience developing .NET applications and REST API integrations, building desktop software, and analyzing industrial data with Python and SQL. I bring that practical perspective to teaching, mentoring and building tools that solve real problems.</p>
     </section>
 
     <section id="research">
@@ -269,8 +326,8 @@
     </section>
 
     <section id="projects">
-      <h2>Code and data</h2>
-      <p>Every result I publish comes with code that reproduces it.</p>
+      <h2>Research Code &amp; Data</h2>
+      <p>Research implementations, datasets and experiment archives for reproducible computational studies.</p>
       <ul class="rows">
         <li>
           <span class="y">2026</span>
@@ -291,15 +348,52 @@
             <div class="acts"><a href="https://doi.org/10.5281/zenodo.24484917">Zenodo</a></div>
           </div>
         </li>
-        <li>
-          <span class="y">All</span>
-          <div>
-            <h3>Everything else</h3>
-            <p class="muted">Teaching material, course projects and smaller tools.</p>
-            <div class="acts"><a href="https://github.com/cs-EslamEzzat">GitHub profile</a></div>
-          </div>
-        </li>
       </ul>
+    </section>
+
+    <section id="engineering">
+      <h2>Software Engineering</h2>
+      <p class="section-intro">I build software across backend systems, desktop applications and data-driven workflows, from API integration and database design to testing, debugging and machine learning.</p>
+      <h3 class="subhead">Professional experience</h3>
+      <ul class="rows">
+        <li><span class="y">2023–24</span><div><h3>Performance Analyst</h3><p class="small muted">Upper Egypt for Food Processing</p><p>Analyzed production data using SQL, Python and Excel, developed dashboards to track yield and efficiency, and translated operational data into actionable findings.</p></div></li>
+        <li><span class="y">2021</span><div><h3>Software Engineer Intern</h3><p class="small muted">Shura Solutions</p><p>Contributed to the Egyptian Tax Authority project, integrating electronic invoice submission through APIs and working with C#, .NET, SQL, LINQ, Entity Framework, ADO.NET, JSON, Postman and Git. Participated in refactoring, testing and debugging.</p></div></li>
+      </ul>
+      <h3 class="subhead">Selected software projects</h3>
+      <div class="project-grid">
+        <article class="project-card">
+          <h3>Predicting Customer Exodus</h3>
+          <p class="stack-label">Python · Machine learning · Feature engineering</p>
+          <p class="muted">Customer churn prediction using supervised learning to identify customers at risk of leaving.</p>
+          <div class="acts"><a href="https://github.com/cs-EslamEzzat/Predicting_Customer_Exodus">View repository</a></div>
+        </article>
+        <article class="project-card">
+          <h3>Fingerprint-Based ATM</h3>
+          <p class="stack-label">C# · SQL · Arduino UNO</p>
+          <p class="muted">A desktop application prototype integrating fingerprint authentication into an ATM workflow.</p>
+          <div class="acts"><a href="https://github.com/cs-EslamEzzat/Fingerprint-Based-ATM">View repository</a></div>
+        </article>
+        <article class="project-card">
+          <h3>Help Application</h3>
+          <p class="stack-label">C# · SQL · GUNA UI</p>
+          <p class="muted">A multifunctional desktop tool for students. Led analysis and design and contributed most of the implementation.</p>
+          <div class="acts"><a href="https://github.com/cs-EslamEzzat/Help-Application">View repository</a></div>
+        </article>
+        <article class="project-card">
+          <h3>Encrypt &amp; Decrypt Message</h3>
+          <p class="stack-label">Python · Tkinter</p>
+          <p class="muted">A desktop messaging utility demonstrating key-based message encryption and decryption.</p>
+          <div class="acts"><a href="https://github.com/cs-EslamEzzat/Encrypt-And-Decrypt-Message">View repository</a></div>
+        </article>
+      </div>
+      <div class="acts"><a href="https://github.com/cs-EslamEzzat">More projects on GitHub</a></div>
+      <h3 class="subhead">Technical skills</h3>
+      <dl class="skill-list">
+        <div><dt>Languages</dt><dd>Python, C#, C++, Java, SQL, HTML/CSS, MATLAB</dd></div>
+        <div><dt>Software</dt><dd>.NET, REST APIs, JSON, LINQ, Entity Framework, ADO.NET, Git, Postman, OOP, SDLC</dd></div>
+        <div><dt>Data &amp; AI</dt><dd>Machine learning, deep learning, feature engineering, bioinformatics, PostgreSQL, NoSQL, Excel</dd></div>
+        <div><dt>Foundations</dt><dd>Algorithms, data structures, optimization, problem solving, testing and debugging</dd></div>
+      </dl>
     </section>
 
     <section id="teaching">
@@ -311,17 +405,28 @@
         <li>Databases</li><li>Software Engineering</li><li>Object-Oriented Programming</li>
         <li>C++</li><li>C#</li><li>Java</li><li>Python</li>
       </ul>
-      <p>I also lead training for the ICPC community at Minia National University, where I write and review contest problems
-      and coach students in algorithms and data structures.</p>
+      <h3 class="subhead">Programming instruction &amp; coaching</h3>
+      <p>I also deliver programming instruction and training, including training connected to Egypt’s Ministry of Communications and Information Technology (MCIT), alongside online educational programs.</p>
+      <ul class="rows">
+        <li><span class="y">2024–present</span><div><h3>Programming Instructor · Al-Sareea Academy</h3><p class="muted">Project-based instruction in computer fundamentals, Scratch, PictoBlox, MIT App Inventor and Python.</p></div></li>
+        <li><span class="y">2026</span><div><h3>Programming Instructor · EYouth</h3><p class="muted">Programming fundamentals, software development life cycle, data analysis, statistics and probability for 60+ students.</p></div></li>
+        <li><span class="y">2024–26</span><div><h3>Programming Instructor · Almentor</h3><p class="muted">Programming, software development, mobile development, AI and NLP for 100+ students.</p></div></li>
+        <li><span class="y">2025</span><div><h3>Programming Instructor · Hash Plus</h3><p class="muted">Project-based instruction in programming, algorithms, data structures, databases, software engineering and AI for 50+ students.</p></div></li>
+      </ul>
+      <h3 class="subhead">Competitive programming</h3>
+      <p>I lead training for the ICPC community at Minia National University, where I write and review contest problems and coach students in algorithms and data structures.</p>
     </section>
 
     <section id="background">
       <h2>Background</h2>
       <ul class="rows">
+        <li><span class="y">Current</span><div><h3>PhD studies in Computer Science</h3><p class="muted">Continuing doctoral-level research in artificial intelligence and optimization.</p></div></li>
         <li><span class="y">2026</span><div><h3>Assistant Lecturer</h3><p class="muted">Department of Computer Science, Minia University</p></div></li>
         <li><span class="y">2026</span><div><h3>M.Sc. in Computer Science</h3><p class="muted">Minia University. Bioinformatics and AI, focused on predicting protein localization sites.</p></div></li>
         <li><span class="y">2024</span><div><h3>Teaching Assistant</h3><p class="muted">Department of Computer Science, Minia University</p></div></li>
+        <li><span class="y">2023–24</span><div><h3>Performance Analyst</h3><p class="muted">Upper Egypt for Food Processing.</p></div></li>
         <li><span class="y">2022</span><div><h3>B.Sc. in Computer Science</h3><p class="muted">Minia University. Graduated with an Excellent grade, ranked first of 35 in the department.</p></div></li>
+        <li><span class="y">2021</span><div><h3>Software Engineer Intern</h3><p class="muted">Shura Solutions.</p></div></li>
       </ul>
       <h3 style="margin-top:32px">Reviewing</h3>
       <p class="muted">Neural Computing and Applications (Springer), Network Modeling Analysis in Health Informatics and Bioinformatics (Springer), and JoVE.</p>
@@ -341,18 +446,25 @@
 
     <section id="contact">
       <h2>Contact</h2>
-      <p>For research collaboration, questions about my papers or code, or teaching, send a message below or email
-      <a href="mailto:eslam.ezzat@mu.edu.eg">eslam.ezzat@mu.edu.eg</a> or <a href="mailto:ezzateslam131@gmail.com">ezzateslam131@gmail.com</a>.</p>
+      <p>I welcome research collaborations in AI, optimization and bioinformatics, software engineering and applied machine learning opportunities, and teaching or mentoring inquiries.</p>
+      <p>Email me at <a href="mailto:eslam.ezzat@mu.edu.eg">eslam.ezzat@mu.edu.eg</a> or <a href="mailto:ezzateslam131@gmail.com">ezzateslam131@gmail.com</a>, or send a message below.</p>
+      <div class="acts">
+        <a href="https://scholar.google.com/citations?user=RsoahLMAAAAJ">Google Scholar</a>
+        <a href="https://github.com/cs-EslamEzzat">GitHub</a>
+        <a href="https://www.linkedin.com/in/cs-eslamezzat/">LinkedIn</a>
+        <a href="https://orcid.org/0009-0002-4288-3369">ORCID</a>
+        <a href="https://www.researchgate.net/profile/Eslam-Attia-4">ResearchGate</a>
+      </div>
       <form action="https://formsubmit.co/ezzateslam131@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="New message from your research website">
+        <input type="hidden" name="_subject" value="New message from your portfolio">
         <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://cs-eslamezzat.github.io/#sent">
+        <input type="hidden" name="_next" value="https://cs-eslamezzat.github.io/?sent=1#contact">
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label>Your name<input type="text" name="name" required autocomplete="name"></label>
         <label>Your email<input type="email" name="email" required autocomplete="email"></label>
         <label>Message<textarea name="message" required></textarea></label>
         <button class="send" type="submit">Send message</button>
-        <p class="small muted" id="sent-note" hidden>Message sent. I will reply by email.</p>
+        <p class="small muted" id="sent-note" role="status" hidden>Message sent. I will reply by email.</p>
       </form>
     </section>
 
@@ -364,31 +476,58 @@
 (function () {
   /* ---------- theme ---------- */
   var root = document.documentElement;
-  document.getElementById('theme').addEventListener('click', function () {
+  var themeButton = document.getElementById('theme');
+  function updateThemeLabel() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    themeButton.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    themeButton.querySelector('path').setAttribute('d', dark ? 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z' : 'M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z');
+  }
+  updateThemeLabel();
+  themeButton.addEventListener('click', function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
     try { localStorage.setItem('theme', next); } catch (e) {}
     readColors();
+    updateThemeLabel();
+    if (reduce || paused) draw(performance.now());
   });
 
   /* ---------- bar + scroll spy ---------- */
   var bar = document.getElementById('bar');
-  window.addEventListener('scroll', function () { bar.classList.toggle('scrolled', window.scrollY > 40); }, { passive:true });
+  var menu = document.getElementById('nav-toggle'), nav = document.getElementById('site-nav');
+  function closeMenu() { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); }
+  menu.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    menu.setAttribute('aria-expanded', String(open));
+  });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { closeMenu(); menu.focus(); } });
+  function updateBar() { bar.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', updateBar, { passive:true });
+  updateBar();
   var links = document.querySelectorAll('.side a, .bar nav a[href^="#"]');
   var spy = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
-      links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+      links.forEach(function (a) {
+        var active = a.getAttribute('href') === '#' + e.target.id;
+        a.classList.toggle('on', active);
+        if (active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
     });
   }, { rootMargin:'-45% 0px -50% 0px' });
   document.querySelectorAll('main section').forEach(function (s) { spy.observe(s); });
-  if (location.hash === '#sent') { var n = document.getElementById('sent-note'); n.hidden = false; }
+  if (new URLSearchParams(location.search).get('sent') === '1' || location.hash === '#sent') {
+    document.getElementById('sent-note').hidden = false;
+    document.getElementById('contact').scrollIntoView();
+    history.replaceState(null, '', location.pathname + '#contact');
+  }
 
   /* ---------- annealing cell ---------- */
   var cv = document.getElementById('cell'), ctx = cv.getContext('2d');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var tempEl = document.getElementById('temp');
-  var W, H, dpr, geo, P = [], N = 640, T = 1, mouse = { x:-1e4, y:-1e4 }, start = performance.now();
+  var W, H, dpr, geo, P = [], N = 640, T = 1, mouse = { x:-1e4, y:-1e4 }, elapsed = 0, lastFrame = 0, paused = false, visible = true;
   var col = {};
   function readColors() {
     var s = getComputedStyle(root);
@@ -403,7 +542,7 @@
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var mobile = W < 860;
+    var mobile = W <= 1100;
     var cx = mobile ? W * 0.5 : W * 0.66, cy = mobile ? H * 0.5 : H * 0.44;
     var rx = mobile ? W * 0.36 : Math.min(W * 0.27, 420), ry = mobile ? H * 0.34 : Math.min(H * 0.33, 300);
     geo = { mobile:mobile, cx:cx, cy:cy, rx:rx, ry:ry,
@@ -441,8 +580,12 @@
     if (reduce) { T = 0; P.forEach(function (p) { p.x = p.tx; p.y = p.ty; }); }
   }
   function draw(now) {
-    var g = geo, tSec = (now - start) / 1000;
-    if (!reduce) T = Math.max(0.02, Math.exp(-tSec / 3.2));
+    var g = geo;
+    if (!reduce && !paused && visible && !document.hidden) {
+      if (lastFrame) elapsed += Math.min(now - lastFrame, 100);
+      lastFrame = now;
+      T = Math.max(0.02, Math.exp(-elapsed / 3200));
+    }
     tempEl.textContent = T.toFixed(2);
     ctx.clearRect(0, 0, W, H);
 
@@ -464,7 +607,7 @@
       if (d2 < 110 * 110) p.heat = Math.min(1, p.heat + 0.12);
       p.heat *= 0.965;
       var temp = Math.max(T, p.heat);
-      if (!reduce) {
+      if (!reduce && !paused && visible && !document.hidden) {
         var cool = 1 - temp, pull = 0.002 + cool * cool * 0.06;
         p.vx = p.vx * 0.88 + (p.tx - p.x) * pull + rand(-1, 1) * temp * 3.2;
         p.vy = p.vy * 0.88 + (p.ty - p.y) * pull + rand(-1, 1) * temp * 3.2;
@@ -478,24 +621,61 @@
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
     }
     ctx.globalAlpha = 1;
-    if (!reduce) raf = requestAnimationFrame(draw);
+    raf = null;
+    if (!reduce && !paused && visible && !document.hidden) raf = requestAnimationFrame(draw);
   }
-  var raf;
-  cv.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
-  cv.addEventListener('pointerleave', function () { mouse.x = mouse.y = -1e4; });
-  document.querySelector('.hero').addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
-  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { layout(); if (reduce) { P.forEach(function (p) { p.x = p.tx; p.y = p.ty; }); draw(performance.now()); } }, 150); });
-  /* pause when the hero is off screen */
+  var raf = null;
+  var pauseButton = document.getElementById('sim-pause'), restartButton = document.getElementById('sim-restart');
+  function stopLoop() {
+    if (raf !== null) cancelAnimationFrame(raf);
+    raf = null; lastFrame = 0;
+  }
+  function syncLoop() {
+    stopLoop();
+    if (!reduce && !paused && visible && !document.hidden) raf = requestAnimationFrame(draw);
+  }
+  pauseButton.addEventListener('click', function () {
+    paused = !paused;
+    pauseButton.textContent = paused ? 'Resume' : 'Pause';
+    syncLoop();
+  });
+  restartButton.addEventListener('click', function () {
+    stopLoop(); elapsed = 0; T = 1; paused = false;
+    pauseButton.textContent = 'Pause';
+    init(); draw(performance.now());
+  });
+  function pointer(e) {
+    var r = cv.getBoundingClientRect();
+    if (paused || reduce || e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) {
+      mouse.x = mouse.y = -1e4; return;
+    }
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+  }
+  function clearPointer() { mouse.x = mouse.y = -1e4; }
+  document.querySelector('.hero').addEventListener('pointermove', pointer);
+  document.querySelector('.hero').addEventListener('pointerdown', pointer);
+  document.querySelector('.hero').addEventListener('pointerleave', clearPointer);
+  document.querySelector('.hero').addEventListener('pointerup', clearPointer);
+  document.querySelector('.hero').addEventListener('pointercancel', clearPointer);
+  var rt;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt); rt = setTimeout(function () {
+      layout();
+      if (reduce || paused) { P.forEach(function (p) { p.x = p.tx; p.y = p.ty; }); draw(performance.now()); }
+    }, 150);
+  });
   new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (reduce) return;
-      if (e.isIntersecting && !raf) raf = requestAnimationFrame(draw);
-      if (!e.isIntersecting && raf) { cancelAnimationFrame(raf); raf = null; }
-    });
+    visible = es[0].isIntersecting;
+    syncLoop();
   }).observe(cv);
-  if (reduce) document.getElementById('hint').textContent = '';
-  else if (window.matchMedia('(hover: none)').matches) document.getElementById('hint').textContent = 'Touch the cell to reheat it.';
-  init(); raf = requestAnimationFrame(draw);
+  document.addEventListener('visibilitychange', syncLoop);
+  if (reduce) {
+    document.getElementById('hint').textContent = 'Static view (reduced motion enabled).';
+    pauseButton.disabled = true; restartButton.disabled = true;
+  } else if (window.matchMedia('(hover: none)').matches) {
+    document.getElementById('hint').textContent = 'Touch the cell to reheat it.';
+  }
+  init(); draw(performance.now());
 })();
 </script>
 </body>
